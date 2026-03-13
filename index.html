@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Tripathi   Creative Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--caramel:#B5651D;--caramel-d:#8B4513;--caramel-l:#D4845A;--ivory:#FAF6EE;--ivory-d:#F0E8D8;--ivory-dd:#E4D5BC;--espresso:#1E1008;--mocha:#5C3317;--latte:#C9A87C;--line:rgba(30,16,8,0.1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ivory);color:var(--espresso);font-family:'Cabinet Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+#cur{width:10px;height:10px;background:var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
+#cur-r{width:34px;height:34px;border:1.5px solid var(--caramel);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .4s cubic-bezier(.25,.46,.45,.94);opacity:.45;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;height:62px;background:rgba(250,246,238,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ivory-dd);}
+.nav-logo{font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:1.45rem;color:var(--espresso);text-decoration:none;letter-spacing:-.02em;cursor:pointer;}
+.nav-logo span{color:var(--caramel);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center;}
+.nav-links a{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mocha);text-decoration:none;transition:color .2s;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{color:var(--caramel);}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--caramel);opacity:.5;}
+.page{display:none;min-height:100vh;padding-top:62px;}
+.page.active{display:block;}
+#page-home{padding-top:0;}
+#hero{min-height:100vh;padding-top:62px;background:var(--espresso);display:grid;grid-template-rows:auto 1fr;overflow:hidden;}
+.hero-band{display:flex;align-items:center;justify-content:space-between;padding:.6rem 3.5rem;border-bottom:1px solid rgba(201,168,124,.15);}
+.hero-band span{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,124,.5);}
+.hero-band-pill{background:var(--caramel);color:var(--ivory)!important;padding:.25rem .9rem;border-radius:99px;opacity:1!important;}
+.hero-core{display:grid;grid-template-columns:1.05fr 1fr;}
+.hero-l{padding:3.5rem 3rem 4rem 3.5rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(201,168,124,.15);position:relative;overflow:hidden;}
+.hero-eyebrow{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,168,124,.6);margin-bottom:1.2rem;}
+.hero-name{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(3.5rem,7vw,6rem);line-height:.95;color:var(--ivory);letter-spacing:-.02em;margin-bottom:2rem;}
+.hero-name em{font-style:italic;color:var(--caramel-l);}
+.ol{-webkit-text-stroke:1.5px var(--ivory);color:transparent;}
+.hero-story p{font-size:1.05rem;line-height:1.75;color:rgba(201,168,124,.8);max-width:440px;}
+.hero-story strong{color:var(--ivory);}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;}
+.btn-caramel{background:var(--caramel);color:var(--ivory);padding:.75rem 1.8rem;border-radius:4px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s;cursor:pointer;border:none;}
+.btn-caramel:hover{background:var(--caramel-d);}
+.btn-ghost-warm{background:transparent;color:var(--latte);padding:.75rem 1.8rem;border-radius:4px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1.5px solid rgba(201,168,124,.3);transition:border-color .2s,color .2s;cursor:pointer;}
+.btn-ghost-warm:hover{border-color:var(--latte);color:var(--ivory);}
+.hero-r{display:flex;flex-direction:column;justify-content:space-between;padding:3.5rem 3.5rem 4rem 3rem;}
+.hero-quote-zone{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.hero-quote{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.45;color:var(--ivory);margin-bottom:1rem;}
+.hero-quote em{color:var(--caramel-l);}
+.hero-quote-by{font-family:'Cabinet Grotesk',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,168,124,.45);}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:2rem;border-top:1px solid rgba(201,168,124,.15);}
+.stat-n{font-family:'Fraunces',serif;font-weight:900;font-size:2.4rem;color:var(--caramel-l);line-height:1;}
+.stat-l{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(201,168,124,.5);margin-top:.4rem;}
+.ticker{background:var(--caramel);overflow:hidden;padding:.5rem 0;}
+.ticker-t{display:flex;gap:2rem;white-space:nowrap;animation:tick 22s linear infinite;}
+.ticker-t span{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory);}
+.sep{opacity:.4;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sw{max-width:1160px;margin:0 auto;padding:0 3.5rem;}
+.sl{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;}
+.sl::before{content:'✦';font-size:.55rem;}
+.st{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:3rem;}
+#about-home{padding:6rem 0;}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+.portrait-wrap{position:relative;}
+.portrait-box{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--caramel-d);}
+.portrait-shadow{position:absolute;bottom:-1.2rem;right:-1.2rem;width:100%;height:100%;background:var(--ivory-dd);z-index:-1;border-radius:4px;}
+.portrait-label{margin-top:1.3rem;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mocha);opacity:.6;}
+.about-text p{font-size:1rem;line-height:1.85;color:var(--mocha);margin-bottom:1.2rem;}
+.about-text strong{color:var(--espresso);}
+.about-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;}
+.pill{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border:1.5px solid var(--ivory-dd);border-radius:99px;color:var(--mocha);}
+.page-hero{padding:3rem 3.5rem 3rem;background:var(--espresso);}
+.ph-label{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,168,124,.4);margin-bottom:1rem;}
+.ph-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1;color:var(--ivory);letter-spacing:-.02em;}
+.ph-title em{color:var(--caramel-l);font-style:italic;}
+.ph-sub{font-size:1rem;color:rgba(201,168,124,.6);max-width:520px;margin-top:1.2rem;line-height:1.7;}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;background:var(--ivory);padding:1.2rem;}
+.pc{background:#111;position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:flex;align-items:flex-end;}
+.pc:hover .pc-over{opacity:1;transform:translateY(0);}
+.pc:hover .pc-bg{transform:scale(1.05);}
+.pc-bg{position:absolute;inset:0;transition:transform .6s ease;}
+.pc-letter{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-family:'Fraunces',serif;font-weight:900;font-size:8rem;color:rgba(255,255,255,.08);line-height:1;transition:opacity .3s;}
+.pc:hover .pc-letter{opacity:0;}
+.pc-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,transparent 60%);pointer-events:none;}
+.pc-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,8,2,.92) 0%,rgba(20,8,2,.4) 60%,transparent 100%);padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;opacity:.85;transform:translateY(4px);transition:opacity .35s,transform .35s;}
+.pc-tag{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel-l);margin-bottom:.5rem;}
+.pc-title{font-family:'Fraunces',serif;font-weight:900;font-size:1.6rem;line-height:1.05;color:var(--ivory);margin-bottom:.5rem;}
+.pc-desc{font-size:.82rem;line-height:1.55;color:rgba(250,246,238,.65);margin-bottom:.8rem;}
+.pc-cta{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel-l);}
+.thinking-layout{padding:3rem 3.5rem 6rem;max-width:1160px;margin:0 auto;}
+.thinking-two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:2rem;}
+.thinking-img{position:sticky;top:7rem;}
+.thinking-img img{width:100%;border-radius:8px;box-shadow:0 12px 50px rgba(30,16,8,.2);}
+.tc-tag{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);display:block;margin-bottom:.8rem;}
+.tc-title{font-family:'Fraunces',serif;font-weight:900;font-size:2rem;line-height:1.1;color:var(--espresso);margin-bottom:1.5rem;}
+.tc-body{font-size:1rem;line-height:1.9;color:var(--mocha);margin-bottom:1rem;}
+.tc-foot{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--caramel);opacity:.6;margin-top:2rem;}
+.resume-inner{padding:3rem 3.5rem 6rem;max-width:900px;margin:0 auto;}
+.rb{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1.5px solid var(--line);}
+.rb:last-child{border-bottom:none;}
+.rb-head{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;}
+.rb-head::before{content:'✦';font-size:.55rem;}
+.ri{margin-bottom:2rem;}
+.ri-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--espresso);margin-bottom:.3rem;}
+.ri-sub{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.06em;color:var(--caramel);margin-bottom:.6rem;}
+.ri-desc{font-size:.9rem;line-height:1.75;color:var(--mocha);}
+.ri-bullets{font-size:.88rem;line-height:1.75;color:var(--mocha);padding-left:1.2rem;}
+.ri-bullets li{margin-bottom:.3rem;}
+.r-skills{display:flex;flex-wrap:wrap;gap:.5rem;}
+.rs{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border:1.5px solid var(--ivory-dd);border-radius:99px;color:var(--mocha);}
+.r-ach{padding-left:1.2rem;}
+.r-ach li{font-size:.9rem;line-height:1.75;color:var(--mocha);margin-bottom:.3rem;}
+.r-dl{margin-top:3rem;display:flex;align-items:center;gap:1.5rem;}
+.r-dl p{font-size:.85rem;color:var(--mocha);}
+.btn-dl{display:inline-block;background:var(--caramel);color:var(--ivory);padding:.75rem 1.8rem;border-radius:4px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s;}
+.btn-dl:hover{background:var(--caramel-d);}
+#page-contact{background:var(--espresso);min-height:100vh;}
+.contact-inner{padding:3rem 3.5rem 5rem;max-width:900px;margin:0 auto;}
+.contact-big{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.8rem,5vw,5rem);line-height:1;color:var(--ivory);letter-spacing:-.02em;margin-bottom:1.5rem;}
+.contact-big strong{color:var(--caramel-l);}
+.contact-note{font-size:1rem;line-height:1.75;color:rgba(201,168,124,.65);max-width:500px;margin-bottom:4rem;}
+.c-links{display:flex;flex-direction:column;gap:1px;background:rgba(201,168,124,.1);border-radius:8px;overflow:hidden;}
+.c-link{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 2rem;background:rgba(30,16,8,.4);text-decoration:none;transition:background .2s;}
+.c-link:hover{background:rgba(181,101,29,.15);}
+.c-icon{width:44px;height:44px;border-radius:50%;background:rgba(181,101,29,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--caramel-l);flex-shrink:0;}
+.c-label{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,168,124,.5);display:block;}
+.c-text{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.95rem;color:var(--ivory);}
+.c-arr{margin-left:auto;color:rgba(201,168,124,.3);font-size:1.2rem;}
+.c-link:hover .c-arr{color:var(--caramel-l);}
+footer{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3.5rem;border-top:1.5px solid var(--line);font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha);opacity:.6;}
+.f-heart{color:var(--caramel);}
+.proj-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(20,10,4,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1.5rem;}
+.proj-modal.open{display:flex;}
+.pm-box{background:var(--ivory);border-radius:12px;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;position:relative;animation:fadeUp .3s ease;}
+.pm-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ivory);z-index:10;font-family:'Fraunces',serif;font-weight:900;}
+.pm-header{background:linear-gradient(135deg,var(--caramel-d),var(--mocha));padding:2.5rem 3rem 2rem;border-radius:12px 12px 0 0;}
+.pm-tag{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,238,.5);display:block;margin-bottom:.6rem;}
+.pm-title{font-family:'Fraunces',serif;font-weight:900;font-size:2rem;color:var(--ivory);line-height:1.1;margin-bottom:.8rem;}
+.pm-insight{font-size:.9rem;line-height:1.7;color:rgba(250,246,238,.75);}
+.pm-ss{position:relative;background:#111;aspect-ratio:16/9;}
+.ms-track{width:100%;height:100%;position:relative;}
+.ms-slide{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease;background:#111;}
+.ms-slide.ms-active{opacity:1;}
+.ms-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(250,246,238,.85);border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;color:var(--espresso);transition:background .2s;}
+.ms-btn:hover{background:white;}
+.ms-prev{left:1rem;}.ms-next{right:1rem;}
+.ms-dots{position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:10;}
+.ms-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s;}
+.ms-dot.ms-dot-active{background:white;}
+.ms-counter{position:absolute;bottom:.8rem;right:1rem;font-family:'Cabinet Grotesk',sans-serif;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5);z-index:10;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}
+@media(max-width:768px){
+  #cur,#cur-r{display:none;}
+  nav{padding:0 1.2rem;height:56px;}
+  .nav-logo{font-size:1.2rem;}
+  .nav-links{display:none !important;}
+  .nav-dot{display:none;}
+  .hamburger{display:flex !important;}
+  .page{padding-top:56px;}
+  #page-home{padding-top:0;}
+  #hero{padding-top:56px;}
+  .hero-band{padding:.4rem 1.2rem;flex-wrap:wrap;gap:.3rem;}
+  .hero-core{grid-template-columns:1fr;}
+  .hero-l{padding:1.8rem 1.2rem 1.5rem;border-right:none;border-bottom:1px solid rgba(201,168,124,.15);}
+  .hero-name{font-size:2.6rem;margin-bottom:1.2rem;}
+  .hero-ctas{flex-direction:column;gap:.7rem;}
+  .btn-caramel,.btn-ghost-warm{text-align:center;}
+  .hero-r{padding:1.8rem 1.2rem;}
+  .hero-quote{font-size:1.15rem;}
+  .stat-n{font-size:1.6rem;}
+  #about-home{padding:2.5rem 0;}
+  .sw{padding:0 1.2rem;}
+  .about-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .portrait-box{max-width:200px;}
+  .st{font-size:1.8rem;}
+  .page-hero{padding:2.5rem 1.2rem 2rem;}
+  .ph-title{font-size:2rem;}
+  .work-grid{grid-template-columns:1fr;gap:.8rem;padding:.8rem;}
+  .pc{aspect-ratio:16/10;}
+  .pc-ribbon .pc-title{font-size:1rem;}
+  .pc-ribbon .pc-desc{display:block;}
+  .thinking-layout{padding:2rem 1.2rem 3rem;}
+  .thinking-two-col{grid-template-columns:1fr;gap:2rem;}
+  .thinking-img{position:static;order:-1;}
+  .tc-title{font-size:1.35rem;}
+  .resume-inner{padding:2rem 1.2rem 3rem;}
+  .contact-inner{padding:2rem 1.2rem 3rem;}
+  .contact-big{font-size:2rem;}
+  .c-link{padding:.9rem 1rem;}
+  .pm-header{padding:1.5rem 1.2rem 1rem;}
+  .pm-title{font-size:1.4rem;}
+  footer{flex-direction:column;gap:.3rem;text-align:center;padding:1.2rem;}
+}
+@media(max-width:400px){
+  .hero-name{font-size:2rem;}
+  .ph-title{font-size:1.7rem;}
+  .contact-big{font-size:1.7rem;}
+}
+
+.pc-ribbon{position:absolute;bottom:0;left:0;right:0;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.3rem;transition:padding .25s;}
+.pc:hover .pc-ribbon{padding-bottom:1.6rem;}
+.pc-ribbon .pc-tag{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.pc-ribbon .pc-title{font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;line-height:1.1;color:#fff;}
+.pc-ribbon .pc-desc{font-size:.78rem;line-height:1.4;color:rgba(255,255,255,.8);}
+.pc-ribbon .pc-cta{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:.2rem;}
+
+.pm-source{font-size:.72rem;line-height:1.5;color:rgba(250,246,238,.4);margin-top:.8rem;font-style:italic;border-top:1px solid rgba(255,255,255,.1);padding-top:.8rem;letter-spacing:.02em;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem;z-index:201;}
+.hamburger span{display:block;width:22px;height:2.5px;background:var(--espresso);border-radius:2px;transition:all .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+#mob-overlay{display:none;position:fixed;inset:0;z-index:999;background:var(--espresso);flex-direction:column;align-items:center;justify-content:center;}
+#mob-overlay.open{display:flex;}
+#mob-close{position:absolute;top:1.1rem;right:1.3rem;background:none;border:none;font-size:1.8rem;color:rgba(201,168,124,.5);cursor:pointer;line-height:1;}
+#mob-close:hover{color:var(--ivory);}
+.mob-links{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%;}
+.mob-links a{font-family:'Fraunces',serif;font-weight:900;font-style:italic;font-size:3rem;color:rgba(250,246,238,.2);letter-spacing:-.01em;line-height:1.25;cursor:pointer;transition:color .18s;text-align:center;padding:.1rem 2rem;width:100%;}
+.mob-links a:hover,.mob-links a.mob-active{color:var(--ivory);}
+.mob-foot{position:absolute;bottom:1.8rem;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,168,124,.25);}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-r"></div>
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">aditi<span>.</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('work')" id="nav-work">Work</a></li>
+    <li><a onclick="showPage('thinking')" id="nav-thinking">Thinking</a></li>
+    <li><a onclick="showPage('resume')" id="nav-resume">Resume</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    <li><div class="nav-dot"></div></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mob-overlay">
+  <button id="mob-close" onclick="toggleMenu()">&#10005;</button>
+  <div class="mob-links">
+    <a onclick="mobGo('home')">Home</a>
+    <a onclick="mobGo('work')" id="ml-work">Work</a>
+    <a onclick="mobGo('thinking')" id="ml-thinking">Thinking</a>
+    <a onclick="mobGo('resume')" id="ml-resume">Resume</a>
+    <a onclick="mobGo('contact')" id="ml-contact">Contact</a>
+  </div>
+  <p class="mob-foot">Aditi Tripathi &nbsp;·&nbsp; Creative Strategist</p>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section id="hero">
+    <div class="hero-band">
+      <span>Creative Strategist</span>
+      <span>✦ &nbsp; Culture · Behaviour · Strategy &nbsp; ✦</span>
+      <span class="hero-band-pill">Available</span>
+    </div>
+    <div class="hero-core">
+      <div class="hero-l">
+        <div>
+          <p class="hero-eyebrow">Consumer Insight Explorer</p>
+          <h1 class="hero-name"><em>Aditi</em> Tripathi</h1>
+          <div class="hero-story">
+            <p>I notice things other people scroll past and turn them into <strong>strategy that sticks.</strong> The best ideas aren't invented. They're found in the gap between what people feel and what brands say.</p>
+          </div>
+          <div class="hero-ctas">
+            <button class="btn-caramel" onclick="showPage('work')">See My Work</button>
+            <a href="resume.pdf" download class="btn-ghost-warm">Download CV</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="hero-quote-zone">
+          <p class="hero-quote">"Creativity gives strategy<br>its <em>direction.</em><br>Culture gives it <em>truth.</em>"</p>
+          <p class="hero-quote-by">  Aditi Tripathi, Creative Strategist</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="stat-n">200%</div><div class="stat-l">LinkedIn engagement growth</div></div>
+          <div class="hero-stat"><div class="stat-n">Top 8%</div><div class="stat-l">UN Millennium Fellowship globally</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="ticker"><div class="ticker-t"><span>Consumer Insight</span><span class="sep">✦</span><span>Brand Strategy</span><span class="sep">✦</span><span>Moment Marketing</span><span class="sep">✦</span><span>Gen Z Positioning</span><span class="sep">✦</span><span>Cultural Intelligence</span><span class="sep">✦</span><span>Creative Thinking</span><span class="sep">✦</span><span>Content Strategy</span><span class="sep">✦</span><span>Consumer Insight</span><span class="sep">✦</span><span>Brand Strategy</span><span class="sep">✦</span><span>Moment Marketing</span><span class="sep">✦</span><span>Gen Z Positioning</span><span class="sep">✦</span><span>Cultural Intelligence</span><span class="sep">✦</span><span>Creative Thinking</span><span class="sep">✦</span><span>Content Strategy</span><span class="sep">✦</span></div></div>
+  <section id="about-home">
+    <div class="sw">
+      <p class="sl">About me</p>
+      <h2 class="st reveal">I study people.<br><em>Brands</em> just happen.</h2>
+      <div class="about-grid">
+        <div class="portrait-wrap reveal">
+          <div class="portrait-box"><img src="myphoto.jpg" alt="Aditi Tripathi" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="portrait-shadow"></div>
+          <p class="portrait-label">Aditi Tripathi · Bhopal, India</p>
+        </div>
+        <div class="about-text reveal d1">
+          <p>I grew up paying too much attention to things   the way an ad made my mum pause mid-scroll, why certain brands felt trustworthy, how a package colour could feel cheap or premium.</p>
+          <p>That curiosity became a practice. I read culture like a text, looking for tensions and the small human truths that brands keep getting wrong. <strong>Strategy, for me, is empathy with a direction.</strong></p>
+          <p>I've worked across brand strategy, social media, content and campaign ideation   always starting from the same question: <strong>what do people actually feel?</strong> Not what they say. What they feel.</p>
+          <p>Currently at Cenna Events, where I grew LinkedIn engagement by ~200% and blog engagement by ~100% within a few months of joining.</p>
+          <div class="about-pills"><span class="pill">Brand Strategy</span><span class="pill">Consumer Psychology</span><span class="pill">Cultural Intelligence</span><span class="pill">Content Strategy</span><span class="pill">Campaign Ideation</span><span class="pill">Social Analytics</span><span class="pill">Digital Marketing</span><span class="pill">Insight Mining</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><span>© 2026 Aditi Tripathi · Creative Strategist</span><span>Made with <span class="f-heart">♥</span> · Bhopal, India</span></footer>
+</div>
+
+<!-- WORK -->
+<div class="page" id="page-work">
+  <div class="page-hero"><p class="ph-label">✦ &nbsp; Selected Work</p><h1 class="ph-title">Ideas built from<br><em>culture</em> &amp; curiosity.</h1><p class="ph-sub">Four projects. Four different problems. One consistent approach   start from what people actually feel.</p></div>
+  <div class="work-grid">
+    <div class="pc" onclick="openProject('dating')"><img src="slides/dating/slide_1.jpg" alt="Dating Apps" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FF6B8A;"><div class="pc-ribbon" style="background:#C2185B;"><p class="pc-tag">Consumer Behaviour - Market Analysis - Dating Tech</p><h3 class="pc-title">Dating Apps Don't Compete. They Escape.</h3><p class="pc-desc">Reputation arbitrage in dating tech.</p><span class="pc-cta">View Project</span></div></div>
+    <div class="pc" onclick="openProject('tira')"><img src="slides/tira/slide_1.jpg" alt="Tira" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;"><div class="pc-ribbon" style="background:#A0340D;"><p class="pc-tag">Brand Strategy - Beauty - Gen Z</p><h3 class="pc-title">Tira Beauty Strategy</h3><p class="pc-desc">Perfection is out. Permission is in.</p><span class="pc-cta">View Project</span></div></div>
+    <div class="pc" onclick="openProject('friends')"><img src="slides/friends/slide_1.jpg" alt="Friends as Snacks" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;"><div class="pc-ribbon" style="background:#5C3D8F;"><p class="pc-tag">Creative Concept - Brand Personality - Nestle</p><h3 class="pc-title">Friends as Snacks</h3><p class="pc-desc">Every snack has a personality.</p><span class="pc-cta">View Project</span></div></div>
+    <div class="pc" onclick="openProject('blinkit')"><img src="slides/blinkit/slide_1.jpg" alt="Blinkit" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;"><div class="pc-ribbon" style="background:#2E6B2E;"><p class="pc-tag">Moment Marketing - Campaign - Quick Commerce</p><h3 class="pc-title">Blinkit Patang toh kat gayi</h3><p class="pc-desc">When life cuts your plans, Blinkit delivers.</p><span class="pc-cta">View Project</span></div></div>
+    <div class="pc" onclick="openProject('smylo')"><img src="slides/smylo/slide_1.jpg" alt="Smylo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;"><div class="pc-ribbon" style="background:#B5700A;"><p class="pc-tag">Growth Strategy - Post Shark Tank - Pet Wellness</p><h3 class="pc-title">Smylo Post Shark Tank</h3><p class="pc-desc">Turn 24 hours of attention into momentum.</p><span class="pc-cta">View Project</span></div></div>
+  </div>
+  <footer><span>© 2026 Aditi Tripathi · Creative Strategist</span><span>Made with <span class="f-heart">♥</span> · Bhopal, India</span></footer>
+</div>
+
+<!-- THINKING -->
+<div class="page" id="page-thinking">
+  <div class="page-hero"><p class="ph-label">✦ &nbsp; Thinking</p><h1 class="ph-title">Notes from a<br><em>curious</em> mind.</h1><p class="ph-sub">Marketing observations written from the field   one honest moment at a time.</p></div>
+  <div class="thinking-layout">
+    <div class="thinking-two-col">
+      <div>
+        <span class="tc-tag">Consumer Behaviour · Brand Strategy</span>
+        <h3 class="tc-title">Marketing lives in the gap between reality and expectation</h3>
+        <p class="tc-body">Today I caught myself doing something interesting. I looked tired in the mirror. Washed my face. Looked again   expecting a "fresher" version of myself.</p>
+        <p class="tc-body">That tiny moment felt familiar. Because this is exactly how consumers behave. They don't just see products. They see possibilities. They don't buy outcomes; they buy how they hope to feel:</p>
+        <p class="tc-body">→ A splash of water becomes "freshness."<br>→ A cup of coffee becomes "energy."<br>→ A brand becomes optimism packaged in design.</p>
+        <p class="tc-body">Marketing lives in the gap between reality and expectation. Every day, people stand in front of mirrors looking for small signals that say: things can be better.</p>
+        <p class="tc-body">The brands that win are the ones that understand this quiet human moment. They don't just sell a feature; they offer reassurance.</p>
+        <p class="tc-body">That's not just strategy. That's empathy.</p>
+        <p class="tc-foot">Consumer Behaviour · Brand Strategy</p>
+      </div>
+      <div class="thinking-img"><img src="portrait.png" alt=""></div>
+    </div>
+  </div>
+  <footer><span>© 2026 Aditi Tripathi · Creative Strategist</span><span>Made with <span class="f-heart">♥</span> · Bhopal, India</span></footer>
+</div>
+
+<!-- RESUME -->
+<div class="page" id="page-resume">
+  <div class="page-hero"><p class="ph-label">✦ &nbsp; Resume</p><h1 class="ph-title">The full<br><em>picture.</em></h1></div>
+  <div class="resume-inner">
+    <div class="rb"><p class="rb-head">Experience</p>
+      <div class="ri"><p class="ri-title">Marketing and Social Media Intern</p><p class="ri-sub">Cenna Events Private Limited - Feb 2026 to Present</p><ul class="ri-bullets"><li>Owned end-to-end content development across social media platforms and the company website, including social copy, captions and long-form blog writing; executed independently with strategic inputs from the founder.</li><li>Increased LinkedIn engagement by ~200% and blog engagement by ~100% through consistent strategic content.</li><li>Leveraged social media analytics to track performance metrics and identify opportunities for campaign improvement.</li><li>Conducted trend and audience research to inform posting schedules and strengthen marketing messaging.</li><li>Initiated influencer outreach during the company's pre-launch phase to gather industry and early consumer insights.</li><li>Managed and responded to platform reviews and feedback to support brand credibility and early user trust.</li><li>Collaborated with video and development teams, coordinating tasks to support product and brand development.</li></ul></div>
+      <div class="ri"><p class="ri-title">United Nations Millennium Fellow</p><p class="ri-sub">UN Academic Impact - Feb 2022 to Nov 2022</p><ul class="ri-bullets"><li>Led and launched Food for All, a social sustainability initiative reducing food waste in a 300-student hostel community aligned with SDG 2 and SDG 11.</li><li>Selected among the top 8% globally from 31,000+ applicants across 140+ countries.</li><li>Recognised by the United Nations among 1,466 global projects for sustainable impact delivery.</li></ul></div>
+      <div class="ri"><p class="ri-title">Student Changemakers Program</p><p class="ri-sub">UN Conference on Trade and Development - June 2021 to July 2021</p><ul class="ri-bullets"><li>Developed structured understanding of sustainable development, trade policy and economic governance frameworks.</li><li>Analysed global case studies on equity, trade-offs and sustainable growth using policy lenses.</li></ul></div>
+    </div>
+    <div class="rb"><p class="rb-head">Positions of Responsibility</p>
+      <div class="ri"><p class="ri-title">Content and Graphics Head</p><p class="ri-sub">India-Mexico Youth Forum - March 2022 to May 2023</p><ul class="ri-bullets"><li>Coordinated a six member team to deliver content across forum initiatives - approximately four articles per week.</li><li>Conducted interview of the Mexican Ambassador for The Way Forward magazine by EUNIC.</li><li>Nominated as Vice-Chairperson for the subsequent term.</li></ul></div>
+    </div>
+    <div class="rb"><p class="rb-head">Projects</p>
+      <div class="ri"><p class="ri-title">Policy Review of ONORC Scheme</p><p class="ri-sub">April 2023</p><ul class="ri-bullets"><li>Executed a primary field study using semi-structured interviews with 23 stakeholders including migrant workers and PDS dealers across multiple states.</li><li>Analyzed beneficiary awareness, operational efficiency, and governance challenges into structured insights on implementation constraints.</li></ul></div>
+    </div>
+    <div class="rb"><p class="rb-head">Education</p>
+      <div class="ri"><p class="ri-title">BA (Hons) Political Science</p><p class="ri-sub">Indraprastha College for Women, University of Delhi - 2020 to 2023 - CGPA 7.78/10</p><p class="ri-desc">Political Theory - Constitutional Government and Democracy - Public Policy - Indian Economy - Global Politics - Sustainable Resource Development - Public Opinion and Survey Research - Peace and Conflict Resolution</p></div>
+    </div>
+    <div class="rb"><p class="rb-head">Certifications and Skills</p>
+      <div class="ri"><p class="ri-title">Fundamentals of Digital Marketing</p><p class="ri-sub">Google Digital Garage - Jan 2026</p></div>
+      <div class="r-skills"><span class="rs">Content Marketing</span><span class="rs">SEO</span><span class="rs">Web Analytics</span><span class="rs">Social Media</span><span class="rs">Audience Segmentation</span><span class="rs">MS Office</span><span class="rs">Canva</span><span class="rs">Communication</span><span class="rs">Cross-functional Collaboration</span></div>
+    </div>
+    <div class="rb"><p class="rb-head">Extra-Curricular</p>
+      <ul class="r-ach"><li>First prize - Samvidhan Se Samvad essay competition, 56 participants.</li><li>Represented institution in inter-college chess competitions.</li><li>Volunteered with Teach For India and Girl Up Meera; created audiobooks for visually impaired students through Aadyut NGO.</li></ul>
+    </div>
+    <div class="r-dl"><p>Full resume available as PDF</p><a href="resume.pdf" download class="btn-dl">Download Resume</a></div>
+  </div>
+  <footer><span>© 2026 Aditi Tripathi · Creative Strategist</span><span>Made with <span class="f-heart">♥</span> · Bhopal, India</span></footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-inner">
+    <p class="ph-label" style="color:rgba(201,168,124,.4)">✦ &nbsp; Contact</p>
+    <h2 class="contact-big">Let's talk about<br><strong>brands, culture<br>&amp; ideas.</strong></h2>
+    <p class="contact-note">Always curious. Always looking for the next pattern worth turning into strategy. If you're building something interesting, I'd love to hear about it.</p>
+    <div class="c-links">
+      <a href="mailto:adititripathi142@gmail.com" class="c-link"><div class="c-icon">@</div><div><span class="c-label">Email</span><span class="c-text">adititripathi142@gmail.com</span></div><span class="c-arr">→</span></a>
+      <a href="https://linkedin.com" target="_blank" class="c-link"><div class="c-icon">in</div><div><span class="c-label">LinkedIn</span><span class="c-text">Aditi Tripathi</span></div><span class="c-arr">→</span></a>
+      <a href="tel:+919561041749" class="c-link"><div class="c-icon">✆</div><div><span class="c-label">Phone</span><span class="c-text">+91 9561041749</span></div><span class="c-arr">→</span></a>
+      <a href="resume.pdf" download class="c-link"><div class="c-icon">↓</div><div><span class="c-label">Resume</span><span class="c-text">Download full CV</span></div><span class="c-arr">→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODALS -->
+<div class="proj-modal" id="pm-tira"><div class="pm-box"><button class="pm-close" onclick="closeProject('tira')">✕</button><div class="pm-header"><span class="pm-tag">Brand Strategy · Beauty · Gen Z</span><h2 class="pm-title">Tira   Gen Z Beauty Strategy</h2><p class="pm-insight">"Perfection is out. Permission is in." Gen Z doesn't reject beauty   they reject the pressure. Tira's move: shift from aspirational distance to emotional proximity.</p></div><div class="pm-ss" id="pm-ss-tira"><div class="ms-track"><img src="slides/tira/slide_1.jpg" class="ms-slide ms-active"><img src="slides/tira/slide_2.jpg" class="ms-slide"><img src="slides/tira/slide_3.jpg" class="ms-slide"><img src="slides/tira/slide_4.jpg" class="ms-slide"><img src="slides/tira/slide_5.jpg" class="ms-slide"><img src="slides/tira/slide_6.jpg" class="ms-slide"><img src="slides/tira/slide_7.jpg" class="ms-slide"><img src="slides/tira/slide_8.jpg" class="ms-slide"></div><button class="ms-btn ms-prev" onclick="msMove('tira',-1)">&#8592;</button><button class="ms-btn ms-next" onclick="msMove('tira',1)">&#8594;</button><div class="ms-dots"><span class="ms-dot ms-dot-active" onclick="msGo('tira',0)"></span><span class="ms-dot" onclick="msGo('tira',1)"></span><span class="ms-dot" onclick="msGo('tira',2)"></span><span class="ms-dot" onclick="msGo('tira',3)"></span><span class="ms-dot" onclick="msGo('tira',4)"></span><span class="ms-dot" onclick="msGo('tira',5)"></span><span class="ms-dot" onclick="msGo('tira',6)"></span><span class="ms-dot" onclick="msGo('tira',7)"></span></div><div class="ms-counter" id="ms-counter-tira">1 / 8</div></div></div></div>
+
+<div class="proj-modal" id="pm-friends"><div class="pm-box"><button class="pm-close" onclick="closeProject('friends')">✕</button><div class="pm-header"><span class="pm-tag">Creative Concept · Brand Personality · Nestlé</span><h2 class="pm-title">Friends as Snacks</h2><p class="pm-insight">Every snack has a personality. Every personality craves a snack. Mapping Friends characters to Nestlé products using emotional archetypes, not surface traits.</p></div><div class="pm-ss" id="pm-ss-friends"><div class="ms-track"><img src="slides/friends/slide_1.jpg" class="ms-slide ms-active"><img src="slides/friends/slide_2.jpg" class="ms-slide"><img src="slides/friends/slide_3.jpg" class="ms-slide"><img src="slides/friends/slide_4.jpg" class="ms-slide"><img src="slides/friends/slide_5.jpg" class="ms-slide"><img src="slides/friends/slide_6.jpg" class="ms-slide"><img src="slides/friends/slide_7.jpg" class="ms-slide"></div><button class="ms-btn ms-prev" onclick="msMove('friends',-1)">&#8592;</button><button class="ms-btn ms-next" onclick="msMove('friends',1)">&#8594;</button><div class="ms-dots"><span class="ms-dot ms-dot-active" onclick="msGo('friends',0)"></span><span class="ms-dot" onclick="msGo('friends',1)"></span><span class="ms-dot" onclick="msGo('friends',2)"></span><span class="ms-dot" onclick="msGo('friends',3)"></span><span class="ms-dot" onclick="msGo('friends',4)"></span><span class="ms-dot" onclick="msGo('friends',5)"></span><span class="ms-dot" onclick="msGo('friends',6)"></span></div><div class="ms-counter" id="ms-counter-friends">1 / 7</div></div></div></div>
+
+<div class="proj-modal" id="pm-blinkit"><div class="pm-box"><button class="pm-close" onclick="closeProject('blinkit')">✕</button><div class="pm-header"><span class="pm-tag">Moment Marketing · Campaign · Quick Commerce</span><h2 class="pm-title">Blinkit   Patang toh kat gayi!</h2><p class="pm-insight">The kite is a metaphor. The disruption is the insight. When life cuts your plans, Blinkit delivers the comeback.</p></div><div class="pm-ss" id="pm-ss-blinkit"><div class="ms-track"><img src="slides/blinkit/slide_1.jpg" class="ms-slide ms-active"><img src="slides/blinkit/slide_2.jpg" class="ms-slide"><img src="slides/blinkit/slide_3.jpg" class="ms-slide"><img src="slides/blinkit/slide_4.jpg" class="ms-slide"><img src="slides/blinkit/slide_5.jpg" class="ms-slide"><img src="slides/blinkit/slide_6.jpg" class="ms-slide"></div><button class="ms-btn ms-prev" onclick="msMove('blinkit',-1)">&#8592;</button><button class="ms-btn ms-next" onclick="msMove('blinkit',1)">&#8594;</button><div class="ms-dots"><span class="ms-dot ms-dot-active" onclick="msGo('blinkit',0)"></span><span class="ms-dot" onclick="msGo('blinkit',1)"></span><span class="ms-dot" onclick="msGo('blinkit',2)"></span><span class="ms-dot" onclick="msGo('blinkit',3)"></span><span class="ms-dot" onclick="msGo('blinkit',4)"></span><span class="ms-dot" onclick="msGo('blinkit',5)"></span></div><div class="ms-counter" id="ms-counter-blinkit">1 / 6</div></div></div></div>
+
+<div class="proj-modal" id="pm-smylo"><div class="pm-box"><button class="pm-close" onclick="closeProject('smylo')">✕</button><div class="pm-header"><span class="pm-tag">Growth Strategy · Post Shark Tank · Pet Wellness</span><h2 class="pm-title">Smylo   Post Shark Tank Growth</h2><p class="pm-insight">Shark Tank gave Smylo attention. The strategy gives it a community. A phased 30-day plan turning a 48-hour spike into sustained brand momentum.</p></div><div class="pm-ss" id="pm-ss-smylo"><div class="ms-track"><img src="slides/smylo/slide_1.jpg" class="ms-slide ms-active"><img src="slides/smylo/slide_2.jpg" class="ms-slide"><img src="slides/smylo/slide_3.jpg" class="ms-slide"><img src="slides/smylo/slide_4.jpg" class="ms-slide"><img src="slides/smylo/slide_5.jpg" class="ms-slide"><img src="slides/smylo/slide_6.jpg" class="ms-slide"><img src="slides/smylo/slide_7.jpg" class="ms-slide"><img src="slides/smylo/slide_8.jpg" class="ms-slide"><img src="slides/smylo/slide_9.jpg" class="ms-slide"></div><button class="ms-btn ms-prev" onclick="msMove('smylo',-1)">&#8592;</button><button class="ms-btn ms-next" onclick="msMove('smylo',1)">&#8594;</button><div class="ms-dots"><span class="ms-dot ms-dot-active" onclick="msGo('smylo',0)"></span><span class="ms-dot" onclick="msGo('smylo',1)"></span><span class="ms-dot" onclick="msGo('smylo',2)"></span><span class="ms-dot" onclick="msGo('smylo',3)"></span><span class="ms-dot" onclick="msGo('smylo',4)"></span><span class="ms-dot" onclick="msGo('smylo',5)"></span><span class="ms-dot" onclick="msGo('smylo',6)"></span><span class="ms-dot" onclick="msGo('smylo',7)"></span><span class="ms-dot" onclick="msGo('smylo',8)"></span></div><div class="ms-counter" id="ms-counter-smylo">1 / 9</div></div></div></div>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-5}px,${my-5}px)`;});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.transform=`translate(${rx-17}px,${ry-17}px)`;requestAnimationFrame(loop);})();
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*75);});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const n=document.getElementById('nav-'+name);
+  if(n)n.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>document.querySelectorAll('#page-'+name+' .reveal').forEach(el=>{el.classList.remove('visible');obs.observe(el);}),100);
+}
+const msState={};
+function openProject(key){document.getElementById('pm-'+key).classList.add('open');document.body.style.overflow='hidden';if(msState[key]===undefined)msState[key]=0;}
+function closeProject(key){document.getElementById('pm-'+key).classList.remove('open');document.body.style.overflow='';}
+function msGo(key,idx){const el=document.getElementById('pm-ss-'+key);const slides=el.querySelectorAll('.ms-slide');const dots=el.querySelectorAll('.ms-dot');slides[msState[key]].classList.remove('ms-active');dots[msState[key]].classList.remove('ms-dot-active');msState[key]=(idx+slides.length)%slides.length;slides[msState[key]].classList.add('ms-active');dots[msState[key]].classList.add('ms-dot-active');document.getElementById('ms-counter-'+key).textContent=(msState[key]+1)+' / '+slides.length;}
+function msMove(key,dir){if(msState[key]===undefined)msState[key]=0;msGo(key,msState[key]+dir);}
+document.querySelectorAll('.proj-modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeProject(m.id.replace('pm-',''));});});
+function toggleMenu(){var o=document.getElementById('mob-overlay'),b=document.getElementById('hamburger');o.classList.toggle('open');b.classList.toggle('open');}
+function mobGo(p){document.getElementById('mob-overlay').classList.remove('open');document.getElementById('hamburger').classList.remove('open');showPage(p);}
+function checkNav(){var m=window.innerWidth<=768;document.getElementById('hamburger').style.display=m?'flex':'none';}
+window.addEventListener('resize',checkNav);
+checkNav();
+</script>
+
+<div class="proj-modal" id="pm-dating"><div class="pm-box"><button class="pm-close" onclick="closeProject('dating')">&#10005;</button><div class="pm-header" style="background:linear-gradient(135deg,#C2185B,#880E4F);"><span class="pm-tag">Consumer Behaviour - Market Analysis - Dating Tech</span><h2 class="pm-title">Dating Apps Don't Compete. They Escape.</h2><p class="pm-insight">Each new winner inherited the dissatisfied users of the app before it. Not by being radically different, but just different enough to feel like a fresh start. Reputation arbitrage in action.</p><p class="pm-source">Data compiled from 2024 company filings, press releases, and startup funding reports.</p></div><div class="pm-ss" id="pm-ss-dating"><div class="ms-track"><img src="slides/dating/slide_1.jpg" class="ms-slide ms-active"><img src="slides/dating/slide_2.jpg" class="ms-slide"><img src="slides/dating/slide_3.jpg" class="ms-slide"><img src="slides/dating/slide_4.jpg" class="ms-slide"><img src="slides/dating/slide_5.jpg" class="ms-slide"><img src="slides/dating/slide_6.jpg" class="ms-slide"><img src="slides/dating/slide_7.jpg" class="ms-slide"><img src="slides/dating/slide_8.jpg" class="ms-slide"></div><button class="ms-btn ms-prev" onclick="msMove('dating',-1)">&#8592;</button><button class="ms-btn ms-next" onclick="msMove('dating',1)">&#8594;</button><div class="ms-dots"><span class="ms-dot ms-dot-active" onclick="msGo('dating',0)"></span><span class="ms-dot" onclick="msGo('dating',1)"></span><span class="ms-dot" onclick="msGo('dating',2)"></span><span class="ms-dot" onclick="msGo('dating',3)"></span><span class="ms-dot" onclick="msGo('dating',4)"></span><span class="ms-dot" onclick="msGo('dating',5)"></span><span class="ms-dot" onclick="msGo('dating',6)"></span><span class="ms-dot" onclick="msGo('dating',7)"></span></div><div class="ms-counter" id="ms-counter-dating">1 / 8</div></div></div></div>
+</body>
+</html>
